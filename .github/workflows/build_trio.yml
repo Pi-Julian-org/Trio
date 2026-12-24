@@ -20,7 +20,7 @@ env:
 jobs:
   # use a single runner for these sequential steps
   check_status:
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     name: Check status to decide whether to build
     permissions:
       contents: write
@@ -208,7 +208,7 @@ jobs:
   cancel_when_no_build:
     needs: check_status
     name: Cancel run when there is nothing to build
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     permissions:
       actions: write
     if: |
@@ -428,7 +428,7 @@ jobs:
     name: Explain a missing runner
     needs: [build, validate]
     if: always() && (contains(needs.*.result, 'abandoned') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'failure'))
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout the explanation action
         uses: actions/checkout@v5
