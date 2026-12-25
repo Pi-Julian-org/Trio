@@ -15,7 +15,7 @@ struct LiveActivityIOBLabelWatchView: View {
 
     var body: some View {
         (
-            Text(bolusFormatter.string(from: additionalState.iob as NSNumber) ?? "--").fontWeight(.bold) +
+            Text(bolusFormatter.string(from: (additionalState.iob ?? 0) as NSNumber) ?? "--").fontWeight(.bold) +
                 Text(" ") + Text(String(localized: "U", comment: "Insulin unit"))
         )
         .font(.callout)

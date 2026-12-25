@@ -1,28 +1,16 @@
-import Foundation
 import SwiftUI
 import WidgetKit
 
+/// Legacy COB widget item.
+///
+/// Active insulin and active carbs now share the combined detailed-view
+/// column rendered by `LiveActivityIOBLabelView`; `LiveActivityView`
+/// deduplicates the IOB/COB items so this view is not rendered twice.
 struct LiveActivityCOBLabelView: View {
     var context: ActivityViewContext<LiveActivityAttributes>
     var additionalState: LiveActivityAttributes.ContentAdditionalState
 
     var body: some View {
-        VStack(spacing: 2) {
-            HStack {
-                Text("\(additionalState.cob)" as String)
-                    .fontWeight(.bold)
-                    .font(.title3)
-                    .foregroundStyle(context.isStale ? .secondary : .primary)
-                    .strikethrough(context.isStale, pattern: .solid, color: .red.opacity(0.6))
-
-                Text(String(localized: "g", comment: "gram of carbs"))
-                    .font(.headline).fontWeight(.bold)
-                    .foregroundStyle(context.isStale ? .secondary : .primary)
-                    .strikethrough(context.isStale, pattern: .solid, color: .red.opacity(0.6))
-            }
-            Text("COB")
-                .font(.subheadline)
-                .foregroundStyle(.primary)
-        }
+        LiveActivityIOBLabelView(context: context, additionalState: additionalState)
     }
 }

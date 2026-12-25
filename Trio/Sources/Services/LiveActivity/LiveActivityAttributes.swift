@@ -49,8 +49,10 @@ struct LiveActivityAttributes: ActivityAttributes {
     struct ContentAdditionalState: Codable, Hashable {
         let chart: [ChartItem]
         let rotationDegrees: Double
-        let cob: Decimal
-        let iob: Decimal
+        /// Active carbs in grams; nil when no determination value is available.
+        let cob: Decimal?
+        /// Active insulin in units; nil when no IOB value is available.
+        let iob: Decimal?
         let tdd: Decimal
         let isOverrideActive: Bool
         let overrideName: String

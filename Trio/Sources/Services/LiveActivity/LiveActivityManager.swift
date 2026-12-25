@@ -302,8 +302,8 @@ final class LiveActivityData: ObservableObject {
                             detailedViewState: LiveActivityAttributes.ContentAdditionalState(
                                 chart: [],
                                 rotationDegrees: 0,
-                                cob: 0,
-                                iob: 0,
+                                cob: nil,
+                                iob: nil,
                                 tdd: 0,
                                 isOverrideActive: false,
                                 overrideName: "",

@@ -79,8 +79,8 @@ extension LiveActivityAttributes.ContentState {
         let detailedState = LiveActivityAttributes.ContentAdditionalState(
             chart: chart.map { LiveActivityAttributes.ChartItem(value: Decimal($0.glucose), date: $0.date) },
             rotationDegrees: rotationDegrees,
-            cob: Decimal(determination?.cob ?? 0),
-            iob: iob ?? 0 as Decimal,
+            cob: determination.map { Decimal($0.cob) },
+            iob: iob,
             tdd: determination?.tdd ?? 0 as Decimal,
             isOverrideActive: override?.isActive ?? false,
             overrideName: override?.overrideName ?? "Override",

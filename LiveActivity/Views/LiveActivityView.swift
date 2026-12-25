@@ -81,7 +81,20 @@ struct LiveActivityView: View {
                         }
                     }
 
-                let widgetItems = context.state.detailedViewState.widgetItems.filter { $0 != .wideContinuation }
+                // Active insulin and active carbs share one detailed-view column.
+                // Keep the first configured IOB/COB item as that combined column
+                // and drop the second one instead of rendering the pair twice.
+                let widgetItems = context.state.detailedViewState.widgetItems.reduce(
+                    into: [LiveActivityAttributes.LiveActivityItem]()
+                ) { items, item in
+                    guard item != .wideContinuation else { return }
+                    if item == .iob || item == .cob {
+                        guard !items.contains(.iob) else { return }
+                        items.append(.iob)
+                    } else {
+                        items.append(item)
+                    }
+                }
 
                 HStack {
                     if widgetItems.contains(where: { $0 != .empty }) {
