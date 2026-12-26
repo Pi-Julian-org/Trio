@@ -23,6 +23,12 @@ struct LiveActivityIOBLabelView: View {
             )
         }
         .multilineTextAlignment(.center)
+        // Reserve enough width for the longer insulin line. Without this,
+        // SwiftUI shrinks only that line to fit the column, so the two
+        // values end up with visibly different font sizes.
+        .frame(minWidth: 88)
+        .fixedSize(horizontal: true, vertical: false)
+        .layoutPriority(1)
     }
 
     private func valueText(_ text: String, color: Color) -> some View {
@@ -32,7 +38,6 @@ struct LiveActivityIOBLabelView: View {
             .foregroundStyle(context.isStale ? .secondary : color)
             .strikethrough(context.isStale, pattern: .solid, color: .red.opacity(0.6))
             .lineLimit(1)
-            .minimumScaleFactor(0.7)
     }
 
     static func insulinText(_ value: Decimal?) -> String {
